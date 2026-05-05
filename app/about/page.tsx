@@ -5,7 +5,7 @@ import { ArrowRight, Award, Layers, Target, TrendingUp } from 'lucide-react';
 import Link from 'next/link';
 import { useRef } from 'react';
 
-const fadeUp = { hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: 'easeOut' } } };
+const fadeUp = { hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7 } } };
 const stagger = { visible: { transition: { staggerChildren: 0.12 } } };
 
 function Section({ children, className = '' }: { children: React.ReactNode; className?: string }) {
