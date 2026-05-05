@@ -31,10 +31,10 @@ const services = [
 ];
 
 const team = [
-  { name: 'Mirajul',          role: 'Lead Developer',       color: 'from-[#00d4ff] to-[#0099bb]' },
-  { name: 'Naimul Hasan',     role: 'Full Stack Developer',  color: 'from-[#a855f7] to-[#7c3aed]' },
-  { name: 'Mehdi Hasan Sajjad', role: 'Backend Specialist', color: 'from-[#00ffa3] to-[#00b374]' },
-  { name: 'Masood Al Hasan',  role: 'Frontend Engineer',    color: 'from-[#f59e0b] to-[#d97706]' },
+  { name: 'MD Marajul Islam',   role: 'CEO and Engineering Lead',        color: 'from-[#00d4ff] to-[#0099bb]', image: '/marajul.jpg' },
+  { name: 'Naimul Hasan',       role: 'Solution Architect and Senior Engineer', color: 'from-[#a855f7] to-[#7c3aed]', image: '/naim.jpg' },
+  { name: 'Mehedi Hasan Sajjat',role: 'Full Stack Engineer',            color: 'from-[#00ffa3] to-[#00b374]', image: '/sajjat.jpg' },
+  { name: 'Hasan Al Masiur',    role: 'Backend Engineer',                color: 'from-[#f59e0b] to-[#d97706]', image: '/masiur.jpg' },
 ];
 
 const stats = [
@@ -188,8 +188,12 @@ export default function Home() {
                 whileHover={{ scale: 1.03, rotateY: 4, rotateX: -4 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 20 }}
               >
-                <div className={`w-20 h-20 rounded-2xl bg-gradient-to-br ${m.color} mx-auto mb-4 flex items-center justify-center text-white text-3xl font-black shadow-lg group-hover:shadow-[0_0_30px_rgba(0,212,255,0.2)] transition-shadow`}>
-                  {m.name.charAt(0)}
+                <div className="relative w-20 h-20 rounded-2xl mx-auto mb-4 overflow-hidden ring-2 ring-white/10 shadow-lg group-hover:shadow-[0_0_30px_rgba(0,212,255,0.2)] transition-shadow">
+                  <img
+                    src={m.image}
+                    alt={m.name}
+                    className="object-cover w-full h-full"
+                  />
                 </div>
                 <h3 className="font-bold text-white mb-1">{m.name}</h3>
                 <p className="text-xs text-[#00d4ff] uppercase tracking-widest">{m.role}</p>

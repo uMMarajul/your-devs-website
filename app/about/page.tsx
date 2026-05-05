@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, useInView } from 'framer-motion';
-import { ArrowRight, Award, Code, Layers, Server, Target, TrendingUp, Zap } from 'lucide-react';
+import { ArrowRight, Award, Layers, Target, TrendingUp } from 'lucide-react';
 import Link from 'next/link';
 import { useRef } from 'react';
 
@@ -26,10 +26,10 @@ const values = [
 ];
 
 const team = [
-  { name: 'Mirajul',            role: 'Lead Developer',       color: 'from-[#00d4ff] to-[#0099bb]', icon: Code,   desc: 'Architects full-stack systems and leads technical strategy with deep expertise across the entire stack.' },
-  { name: 'Naimul Hasan',       role: 'Full Stack Developer',  color: 'from-[#a855f7] to-[#7c3aed]', icon: Layers, desc: 'Builds seamless end-to-end features, bridging frontend elegance with backend power.' },
-  { name: 'Mehdi Hasan Sajjad', role: 'Backend Specialist',    color: 'from-[#00ffa3] to-[#00b374]', icon: Server, desc: 'Designs robust APIs, database schemas, and server infrastructure for enterprise-grade reliability.' },
-  { name: 'Masood Al Hasan',    role: 'Frontend Engineer',     color: 'from-[#f59e0b] to-[#d97706]', icon: Zap,    desc: 'Crafts stunning, performant user interfaces with pixel-perfect attention to detail.' },
+  { name: 'MD Marajul Islam',   role: 'CEO and Engineering Lead',        color: 'from-[#00d4ff] to-[#0099bb]', image: '/marajul.jpg',  desc: 'Architects full-stack systems and leads technical strategy with deep expertise across the entire stack.' },
+  { name: 'Naimul Hasan',       role: 'Solution Architect and Senior Engineer', color: 'from-[#a855f7] to-[#7c3aed]', image: '/naim.jpg',   desc: 'Builds seamless end-to-end features, bridging frontend elegance with backend power.' },
+  { name: 'Mehedi Hasan Sajjat',role: 'Full Stack Engineer',            color: 'from-[#00ffa3] to-[#00b374]', image: '/sajjat.jpg',   desc: 'Designs robust APIs, database schemas, and server infrastructure for enterprise-grade reliability.' },
+  { name: 'Hasan Al Masiur',    role: 'Backend Engineer',                color: 'from-[#f59e0b] to-[#d97706]', image: '/masiur.jpg',   desc: 'Crafts stunning, performant user interfaces with pixel-perfect attention to detail.' },
 ];
 
 const stats = [
@@ -105,21 +105,22 @@ export default function About() {
             <motion.p variants={fadeUp} className="text-gray-500 max-w-xl mx-auto">Four engineers. One shared obsession: shipping great software.</motion.p>
           </Section>
           <Section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {team.map((m, i) => {
-              const Icon = m.icon;
-              return (
-                <motion.div key={i} variants={fadeUp} className="glass-card rounded-2xl p-7 flex gap-5 items-start">
-                  <div className={`w-16 h-16 rounded-xl bg-linear-to-br ${m.color} flex items-center justify-center text-white text-2xl font-black shrink-0 shadow-lg`}>
-                    {m.name.charAt(0)}
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-white text-lg mb-0.5">{m.name}</h3>
-                    <p className="text-xs text-[#00d4ff] uppercase tracking-widest mb-3">{m.role}</p>
-                    <p className="text-sm text-gray-500 leading-relaxed">{m.desc}</p>
-                  </div>
-                </motion.div>
-              );
-            })}
+            {team.map((m, i) => (
+              <motion.div key={i} variants={fadeUp} className="glass-card rounded-2xl p-7 flex gap-5 items-start">
+                <div className={`relative w-16 h-16 rounded-xl overflow-hidden shrink-0 shadow-lg ring-2 ring-white/10`}>
+                  <img
+                    src={m.image}
+                    alt={m.name}
+                    className="object-cover w-full h-full"
+                  />
+                </div>
+                <div>
+                  <h3 className="font-bold text-white text-lg mb-0.5">{m.name}</h3>
+                  <p className="text-xs text-[#00d4ff] uppercase tracking-widest mb-3">{m.role}</p>
+                  <p className="text-sm text-gray-500 leading-relaxed">{m.desc}</p>
+                </div>
+              </motion.div>
+            ))}
           </Section>
         </div>
       </section>
