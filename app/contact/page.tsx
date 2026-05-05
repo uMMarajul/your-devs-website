@@ -4,8 +4,6 @@ import { motion, useInView } from 'framer-motion';
 import { CheckCircle2, Clock, Mail, MapPin, MessageSquare, Phone, Send } from 'lucide-react';
 import { useRef, useState } from 'react';
 
-export { metadata } from './metadata';
-
 const fadeUp = { hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7 } } };
 const stagger = { visible: { transition: { staggerChildren: 0.1 } } };
 

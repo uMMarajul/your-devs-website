@@ -28,3 +28,7 @@ export const metadata: Metadata = {
     canonical: "/services"
   }
 };
+
+export default function ServicesLayout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
+}

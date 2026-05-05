@@ -28,3 +28,7 @@ export const metadata: Metadata = {
     canonical: "/about"
   }
 };
+
+export default function AboutLayout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
+}
