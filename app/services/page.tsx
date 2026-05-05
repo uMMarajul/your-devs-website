@@ -5,6 +5,8 @@ import { ArrowRight, BarChart, CheckCircle2, Cloud, Code, Database, GitBranch, R
 import Link from 'next/link';
 import { useRef } from 'react';
 
+export { metadata } from './metadata';
+
 const fadeUp = { hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7 } } };
 const stagger = { visible: { transition: { staggerChildren: 0.1 } } };
 
